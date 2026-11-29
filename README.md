@@ -1,65 +1,53 @@
 # AsciiDoc Live
 
-AsciiDoc Live 是一个面向长篇技术文章的极简 Hugo 主题。视觉取向接近 PaperMod 的克制感，阅读布局由顶栏导航、正文栏与页内目录组成；Asciidoctor HTML5 元素的覆盖范围以[官方默认样式说明](https://docs.asciidoctor.org/asciidoctor/latest/html-backend/default-stylesheet/)和[默认样式源码](https://github.com/asciidoctor/asciidoctor/blob/v2.0.x/src/stylesheets/asciidoctor.css)为基准。
+**English** | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 
-它不依赖前端框架。即使 JavaScript 被禁用，正文、站点导航、脚注前向跳转和 Asciidoctor 原生的脚注返回仍然可用；JavaScript 只增强阅读设置、代码复制、目录高亮、多引用返回链接与超宽屏边注。
+AsciiDoc Live is a minimal Hugo theme for long-form technical articles. Its restrained visual style takes cues from PaperMod. The reading layout features a top navigation bar, an article column, and an on-page table of contents. The theme uses the [Asciidoctor default stylesheet documentation](https://docs.asciidoctor.org/asciidoctor/latest/html-backend/default-stylesheet/) and [stylesheet source](https://github.com/asciidoctor/asciidoctor/blob/v2.0.x/src/stylesheets/asciidoctor.css) as references for HTML5 element coverage.
 
-参考 https://blog.rhanqtl.com
+The theme runs without a frontend framework. Articles, site navigation, and Asciidoctor's native footnote links work with JavaScript disabled. JavaScript adds reading preferences, code copying, table of contents highlighting, backlinks for repeated references, and margin notes on extra-wide screens.
 
-## 亮点
+See the theme in use at [blog.rhanqtl.com](https://blog.rhanqtl.com).
 
-相对于 Hugo 生态中的通用主题：
+## Highlights
 
-- 面向长篇技术写作而不是通用博客首页：默认布局围绕正文栏、页内目录、文章元信息、标签、相邻文章和打印阅读体验组织。
-- AsciiDoc 是一等内容格式：主题从配置、archetype、示例站到 CSS/JS 都围绕 `.adoc` 工作流设计，不需要把复杂技术文档降级成 Markdown。
-- 保持轻量：不依赖前端框架，核心阅读、导航、脚注跳转和 Asciidoctor 原生返回链接在禁用 JavaScript 时仍可用。
-- 读者体验完整：内置明暗模式、阅读进度、手动字号缩放、目录高亮、代码复制、reduced-motion 和移动端折叠目录。
-- 更适合中英文技术内容：正文默认使用 Inter + Noto Sans SC 字体栈，代码块保留 Maple Mono，并为 CJK 站点给出直接可用的配置。
-- 技术文章常用能力开箱即用：LaTeX 数学公式、Chroma 语法高亮、Compiler Explorer 与 C++ Insights 嵌入都已有主题级集成。
-- 站内搜索不依赖外部服务：Hugo 在构建时生成全文 JSON 索引，浏览器只在提交搜索时读取它；草稿永远不会进入索引。
-- 采用 Hugo 0.146+ 的新模板目录约定，主题资源和 `exampleSite` 边界清晰，便于作为现代 Hugo 主题维护和覆盖。
+- **Long-form reading.** The layout centers on the article, with an on-page table of contents, metadata, tags, links to adjacent articles, and print styles.
+- **AsciiDoc throughout.** The configuration, archetype, example site, styles, and scripts are designed around the `.adoc` workflow. The theme styles Asciidoctor's HTML5 output directly, including its built-in blocks, lists, tables, footnotes, and bibliographies.
+- **Reading controls.** The theme includes light and dark modes, a reading progress indicator, adjustable text size, code copying, reduced-motion support, and a collapsible table of contents on smaller screens.
+- **English and Chinese typography.** The body font stack uses Inter and Noto Sans SC, and code blocks use Maple Mono. The installation example includes Hugo settings for CJK content.
+- **Technical writing tools.** The theme integrates native Asciidoctor math, Hugo Chroma highlighting, and interactive embeds for Compiler Explorer and C++ Insights.
+- **References with return links.** Repeated references to a named footnote or bibliography entry get a backlink for each occurrence. The `xref` shortcode resolves Hugo page permalinks at build time and fails the build if the target is missing.
+- **Responsive margin notes.** A sidebar with the `sidenote` role moves into the right margin when there is enough room and stays in the article flow on smaller screens.
+- **Hugo 0.146+ layout conventions.** Theme resources and the example site live in separate directories. The configuration below covers Asciidoctor TOC extraction, working directories, executable permissions, and extension loading.
 
-相对于 Hugo 生态中其他支持 AsciiDoc 的主题：
+## Features
 
-- 目标不是“能渲染 `.adoc`”，而是尽量覆盖 Asciidoctor HTML5 的完整语义结构，包括 admonition、sidebar/example/open block、callout、各类列表、表格、脚注和 bibliography。
-- 直接样式化 Asciidoctor 输出，而不是依赖 Markdown render hook；AsciiDoc 原生结构进入 Hugo 后仍保持可读、可导航、可打印。
-- 脚注体验更完整：保留 Asciidoctor 原生脚注跳回，并为重复具名脚注补充每一处引用位置的返回链接。
-- 文献引用可往返：Asciidoctor 原生 bibliography 负责前向跳转，主题脚本为同一文献的多次引用补充返回链接。
-- 数学公式沿用 Asciidoctor 原生 `latexmath` / `stem` 语法；主题按页面自动判断是否加载 MathJax，普通页面不会额外加载数学脚本。
-- 跨页面引用使用 Hugo Page 解析：`xref` shortcode 生成 permalink 感知链接，目标不存在时构建失败，避免静默留下坏链接。
-- AsciiDoc 源码块会在模板层接入 Hugo Chroma，同时保留 Asciidoctor callout 标记，不需要额外安装 Rouge 才能得到主题一致的高亮。
-- sidebar 与 `sidenote` role 有响应式布局：宽屏时边注进入正文右侧，窄屏时回到正文流，不牺牲移动端阅读顺序。
-- README 和示例站覆盖 `toc = "auto"`、`workingFolderCurrent`、`security.exec.allow`、扩展加载等 Hugo + Asciidoctor 关键配置，便于把真实文档站迁移到主题上。
+- Top navigation, an article column about 47rem wide, and a left-hand table of contents on extra-wide screens. Tablets and phones use a collapsible table of contents before the article.
+- Social icons in the header and footer, with built-in icons for GitHub, Twitter, Reddit, Stack Overflow, and RSS.
+- Inter and Noto Sans SC for body text, loaded through Google Fonts in the example. Code blocks use Maple Mono.
+- Fluid typography, reader-controlled text size, light and dark modes that follow system preferences, reading progress, print styles, and reduced-motion support.
+- Styles for Asciidoctor HTML5 elements including section anchors, admonitions, sidebar/example/open blocks, source and literal blocks, callouts, quotations, verse, image/audio/video blocks, STEM blocks, list types and markers, definition and horizontal lists, checklists, UI macros, built-in roles, table frames/grids/stripes/alignment, footnotes, and bibliographies.
+- Inline and display equations via Asciidoctor's native `latexmath` and `stem` syntax. The theme loads MathJax as needed and lets long equations scroll horizontally.
+- Footnote links and backlinks, including a return link for every reference to a repeated named footnote.
+- Bibliography links with `↩1`, `↩2`, and other numbered backlinks for repeated citations.
+- Native AsciiDoc syntax for in-document cross-references and a permalink-aware `xref` shortcode for links across Hugo pages.
+- Standard sidebars and responsive `sidenote` blocks.
+- Responsive iframe shortcodes for Compiler Explorer and C++ Insights, with lazy loading, sandboxing, and links to open the tools in a new window.
 
-## 功能
+## Requirements
 
-- 顶栏主导航、约 47rem 的正文栏、超宽屏左侧页内目录；平板和手机使用正文前的折叠目录。
-- 顶栏与页脚社交链接图标，内置 GitHub、Twitter、Reddit、Stack Overflow 和 RSS 订阅入口。
-- Inter + Noto Sans SC 正文字体栈，示例使用 Google Fonts；代码块保留 Maple Mono。
-- 流式字号、读者手动缩放、跟随系统的明暗模式、阅读进度、打印样式与 reduced-motion 支持。
-- Asciidoctor HTML5 内置结构：section anchor、admonition、sidebar/example/open block、source/literal/callout、quote/verse、image/audio/video、stem、所有列表与 marker、definition/horizontal list、checklist、UI macro、内置 role、表格 frame/grid/stripes/halign/valign、脚注和 bibliography。
-- LaTeX 行内/块级公式：使用 Asciidoctor 原生 `latexmath` / `stem` 语法，主题按页面自动加载 MathJax，并处理长公式的横向滚动。
-- 脚注跳转/跳回；同一具名脚注被多次引用时，为每处引用补充返回链接。
-- 文献引用跳转；同一条文献被多次引用时，在文献条目后生成 `↩1`、`↩2` 返回链接。
-- 文内交叉引用沿用 AsciiDoc 原生语法，跨 Hugo 页面使用 permalink 感知的 `xref` shortcode。
-- 普通 sidebar 和 `sidenote` 边注；边注只在有足够空间时进入右栏，否则保持正文流。
-- Compiler Explorer、C++ Insights 响应式 iframe shortcode，带懒加载、sandbox 和新窗口回退。
+- Hugo 0.146 or later, either Standard or Extended.
+- Ruby and Asciidoctor 2.0. Hugo invokes the external `asciidoctor` executable to render `.adoc` files. Make sure it is on your `PATH`.
 
-## 环境要求
-
-- Hugo 0.146 或更新版本；标准版与 Extended 均可。
-- Ruby 与 Asciidoctor 2.0。Hugo 使用外部 `asciidoctor` 可执行文件渲染 `.adoc`，它必须在 `PATH` 中。
-
-确认环境：
+Check your versions with these commands.
 
 ```sh
 hugo version
 asciidoctor --version
 ```
 
-## 主题目录结构
+## Theme directory structure
 
-主题采用 Hugo 0.146 引入的新模板目录约定：页面模板直接位于 `layouts` 根目录，partial 与 shortcode 分别放在 `_partials` 和 `_shortcodes`。`exampleSite` 只保存演示站的配置、内容和静态文件，不混入主题运行资源。
+The theme follows the template layout introduced in Hugo 0.146. Page templates live directly under `layouts`, with partials and shortcodes under `_partials` and `_shortcodes`. The `exampleSite` directory contains the demo site's configuration, content, and static files.
 
 ```text
 adoc-live/
@@ -86,17 +74,17 @@ adoc-live/
 └── theme.toml
 ```
 
-根目录 `hugo.toml` 声明兼容的 Hugo 版本，`theme.toml` 保存主题展示元数据；构建结果不会提交到主题目录。
+The root `hugo.toml` declares the compatible Hugo version, and `theme.toml` contains the theme metadata. Generated site files stay out of the theme repository.
 
-## 安装
+## Installation
 
-把主题放在站点的 `themes/adoc-live`：
+Add the theme under your site's `themes/adoc-live` directory.
 
 ```sh
 git submodule add YOUR_THEME_REPOSITORY themes/adoc-live
 ```
 
-在 `hugo.toml` 中启用主题和 Asciidoctor。`toc = "auto"` 很重要：Hugo 默认会从 Asciidoctor 输出中提取 TOC，再通过 `.TableOfContents` 交给主题；没有这个属性，宽屏右侧目录和窄屏折叠目录都将为空。
+Enable the theme and Asciidoctor in your site's `hugo.toml`. This example uses a Chinese-language locale and enables CJK word counting. Set `toc = "auto"` so Hugo can extract the Asciidoctor table of contents and pass it to the theme through `.TableOfContents`. Both the left-hand and collapsible tables of contents depend on this setting.
 
 ```toml
 theme = "adoc-live"
@@ -104,16 +92,16 @@ locale = "zh-CN"
 hasCJKLanguage = true
 
 [params]
-description = "站点简介"
+description = "A short description of your site"
 dateFormat = "2006-01-02"
-repositoryURL = "https://github.com/you/repo" # 可删除
+repositoryURL = "https://github.com/you/repo" # Optional
 enableRSS = true
 fontCSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap"
 mapleFontCSS = "https://fontsapi.zeoseven.com/442/main/result.css"
 
-# 可选：启用 Disqus 评论；示例站不会配置此项。
-[services.disqus]
-shortname = "your-forum-shortname"
+# Uncomment this section in your site configuration to enable Disqus.
+# [services.disqus]
+# shortname = "your-forum-shortname"
 
 [[params.socialIcons]]
 name = "github"
@@ -160,6 +148,7 @@ style = "onedark"
 allow = ["^asciidoctor$"]
 ```
 
+<<<<<<< HEAD
 ## 站内搜索
 
 搜索是一个功能页，不应作为文章加入列表或索引。在站点创建 `content/search.md`，使用下面的 front matter；它会生成 `/search/`，页面标题暂定为“搜索”。导航栏会自动提供可展开的快捷搜索入口；提交后转到此页面展示结果。页面本身不渲染文章目录、正文、相邻文章或评论，结果摘要最多显示五行，并会高亮匹配词。
@@ -183,107 +172,110 @@ home = ["HTML", "RSS", "JSON"]
 主题的 `layouts/index.json` 会从 `site.RegularPages` 生成 `/index.json`，并显式筛掉 `draft: true` 的内容。索引包含文章标题、摘要、正文纯文本、标签、分类、日期和相对链接；搜索完全在浏览器本地执行。
 
 `failureLevel = "warn"` 会让损坏的引用、弃用语法等 warning 直接使构建失败，适合文档站 CI。如果已有站点需要渐进迁移，可以先使用 Asciidoctor 默认的 `fatal`。
+=======
+`failureLevel = "warn"` makes warnings such as broken references and deprecated syntax fail the build, which is useful in a documentation site's CI. For a gradual migration, you can start with Asciidoctor's default `fatal` level.
+>>>>>>> a65589d (added en and zh-hant README)
 
-正文使用 Inter + Noto Sans SC，示例通过 Google Fonts 加载；代码块使用 Maple Mono，示例通过 ZeoSeven Fonts 加载。生产环境也可以自托管字体：删除 `fontCSS` / `mapleFontCSS`，把字体文件与 `@font-face` CSS 放进站点 `static/fonts` / `static/css`，再将对应参数指向自托管 CSS。主题不会把体积很大的完整字体文件提交到仓库中。
+The example loads Inter and Noto Sans SC from Google Fonts and Maple Mono from ZeoSeven Fonts. To self-host these fonts, put the font files in your site's `static/fonts` and the `@font-face` stylesheets in `static/css`. Set `fontCSS` and `mapleFontCSS` to the paths of those stylesheets. The full font files are distributed separately from the theme.
 
-## Disqus 评论
+## Disqus comments
 
-在 Disqus 注册 forum 后，将其 shortname 写入 `[services.disqus]`。发布前还应在 Disqus 后台的 **Settings → General → Trusted Domains** 加入生产域名（需要预览时也加入预览域名），并在 **Appearance** 中选择 **Auto**，让首次加载的评论框跟随读者当前的明暗模式。
+Register a forum with Disqus and set its shortname under `[services.disqus]`. Before publishing, add your production domain under **Settings → General → Trusted Domains** in Disqus. Add any preview domains you use as well. Choose **Auto** under **Appearance** so the comment box follows the reader's current light or dark mode when it first loads.
 
-主题默认在每篇内容页的正文之后显示“加载评论”按钮；点击前不会请求 Disqus。页面 front matter 设置 `comments = false` 可关闭评论入口。默认线程标识为“语言前缀 + 内容文件唯一 ID”，页面移动或 permalink 变更前后若需保持原评论串，可显式固定下列任意字段：
+When Disqus is configured, the theme shows a **Load comments** (加载评论) button after the article. The browser contacts Disqus only after the reader clicks it. To hide the button on a page, set `comments = false` in its front matter. The default thread identifier combines the language prefix and the content file's unique ID. You can pin the appropriate fields to keep an existing discussion when moving a page or changing its permalink.
 
 ```toml
-comments = false # 可选：关闭本页评论
+comments = false # Optional. Hides comments on this page.
 disqus_identifier = "zh:legacy-lowering-lifecycle"
 disqus_url = "https://example.com/old/lowering-lifecycle/"
-disqus_title = "一次 lowering 的生命周期"
+disqus_title = "The lifecycle of a lowering pass"
 ```
 
-`disqus_identifier`、`disqus_url` 和 `disqus_title` 分别覆盖默认的线程标识、canonical URL 和页面标题；通常只需在迁移旧 URL 或内容文件时设置前两项。Disqus iframe 由服务方托管，主题只能通过外层容器、首次加载时的色系和链接色与站点保持协调，不能用主题 CSS 深度重写 iframe 内部样式。
+`disqus_identifier`, `disqus_url`, and `disqus_title` override the default thread identifier, canonical URL, and page title respectively. A URL or content file migration typically requires only the first two fields. Disqus hosts the iframe and controls its internal styles. The theme matches the surrounding container, initial color scheme, and link color to the site.
 
-## 写一篇文章
+## Writing an article
 
-Hugo front matter 后保留 AsciiDoc 文档标题。嵌入式 Asciidoctor 不会重复渲染这个文档标题，页面上的 `h1` 由 Hugo 模板生成。
+Keep the AsciiDoc document title after the Hugo front matter. Hugo's page template renders the `h1`, and Asciidoctor omits the document title from the embedded output.
 
 ```asciidoc
 +++
-title = "一次 lowering 的生命周期"
+title = "The lifecycle of a lowering pass"
 date = 2026-09-05
-description = "从语义绑定到 IR 生成。"
+description = "From semantic binding to IR generation."
 showReadingTime = true
 tags = ["compiler", "IR"]
 +++
 
-= 一次 lowering 的生命周期
+= The lifecycle of a lowering pass
 
 [.lead]
-这是导语。
+This is the introduction.
 
 [#binding]
-== 语义绑定
+== Semantic binding
 
-正文 footnote:scope[脚注会自动出现在文章末尾。]
+Article text footnote:scope[The footnote appears at the end of the article.]
 ```
 
-也可以用主题的 archetype：
+You can also create an article with the theme's archetype.
 
 ```sh
 hugo new content guide/my-pass.adoc
 ```
 
-## 跳转与返回
+## Links and backlinks
 
-### 页内章节
+### Sections on the same page
 
-显式 ID 最稳定，尤其适合中文标题：
+Explicit IDs keep links stable when headings change and are especially helpful for headings in Chinese.
 
 ```asciidoc
-参见 <<lowering-contract,lowering 契约>>。
+See the <<lowering-contract,lowering contract>>.
 
 [#lowering-contract]
-== Lowering 契约
+== Lowering contract
 ```
 
-### 跨 Hugo 页面
+### Links across Hugo pages
 
-直接写 `xref:other.adoc[]` 时，Asciidoctor 生成的 `.html` 路径可能与 Hugo pretty URL 不一致。主题 shortcode 在构建时解析目标 Page：
+With `xref:other.adoc[]`, Asciidoctor may generate a `.html` path that differs from Hugo's pretty URL. The theme's shortcode resolves the target page and its permalink at build time.
 
 ```go-html-template
-{{< xref page="/guide/asciidoctor-tour.adoc" id="pipeline" text="编译流水线" >}}
+{{< xref page="/guide/asciidoctor-tour.adoc" id="pipeline" text="Compiler pipeline" >}}
 ```
 
-目标不存在时构建会失败，而不是留下一个静默的坏链接。
+A missing target fails the build.
 
-### 脚注
+### Footnotes
 
 ```asciidoc
-第一次出现 footnote:latency[端到端响应时间。]，稍后再次引用 footnote:latency[]。
+Define it once footnote:latency[End-to-end response time.] and refer to it again footnote:latency[].
 ```
 
-Asciidoctor 自带第一次引用的来回链接；主题脚本检测重复具名脚注，并在定义末尾补上每一处引用的返回链接。
+Asciidoctor links the first reference and the footnote definition in both directions. When a named footnote is referenced repeatedly, the theme adds a link back to each reference at the end of the definition.
 
-### 参考文献
+### Bibliographies
 
 ```asciidoc
-经典教材给出了定量方法 <<hennessy2019>>，后文再次引用 <<hennessy2019>>。
+The textbook describes a quantitative approach <<hennessy2019>>. Cite it again later <<hennessy2019>>.
 
-== 参考文献
+== References
 
 [bibliography]
 * [[[hennessy2019,Hennessy & Patterson 2019]]] John L. Hennessy and David A. Patterson. _Computer Architecture: A Quantitative Approach_. 2019.
 ```
 
-浏览器端会在对应文献后补充所有引用位置的返回链接。
+The theme adds a backlink after the bibliography entry for each citation.
 
-## LaTeX 数学公式
+## LaTeX math
 
-主题直接支持 Asciidoctor 原生 STEM 语法，不需要 Markdown 风格的 `$` 或 `$$`。行内公式写成：
+Use Asciidoctor's native STEM syntax for inline equations.
 
 ```asciidoc
-圆的面积是 latexmath:[A = \pi r^2]，欧拉恒等式也可以写成 stem:[e^{i\pi}+1=0]。
+The area of a circle is latexmath:[A = \pi r^2]. Euler's identity can also be written as stem:[e^{i\pi}+1=0].
 ```
 
-块级公式使用 passthrough 块，以免 AsciiDoc 解释 LaTeX 中的字符：
+Use a passthrough block for display equations to keep AsciiDoc from interpreting LaTeX characters.
 
 ```asciidoc
 [latexmath]
@@ -295,7 +287,7 @@ S_p &= \frac{T_1}{T_p}
 ++++
 ```
 
-需要编号和公式引用时，在文档头启用 AMS 编号，并使用 LaTeX 的 `\label` / `\eqref`：
+For numbered equations and references, enable AMS numbering in the document header and use LaTeX's `\label` and `\eqref`.
 
 ```asciidoc
 :eqnums: AMS
@@ -308,63 +300,63 @@ S(N) = \frac{1}{(1-P) + \frac{P}{N}}
 \end{equation}
 ++++
 
-由 latexmath:[\eqref{amdahl-speedup}] 可知并行部分存在收益上限。
+Equation latexmath:[\eqref{amdahl-speedup}] shows that parallel execution has a speedup limit.
 ```
 
-只要源文件出现 `latexmath:`、`[latexmath]`、`stem:` 或 `[stem]`，主题就会为该页自动加载 MathJax；普通页面不加载数学脚本。也可以设置站点级 `params.math = true` 强制全站加载，或在某一页设置 `math = false` 显式禁用。默认使用 MathJax 4 的官方 jsDelivr 地址；离线部署时，将 `params.mathJaxURL` 指向自托管的 `tex-chtml.js`。
+The theme loads MathJax on pages whose source contains `latexmath:`, `[latexmath]`, `stem:`, or `[stem]`. Set `params.math = true` to load it site-wide, or set `math = false` in a page's front matter to disable it there. The default is MathJax 4 on jsDelivr. For offline deployments, point `params.mathJaxURL` to a self-hosted copy of `tex-chtml.js`.
 
-完整示例见 [`exampleSite/content/guide/latex.adoc`](exampleSite/content/guide/latex.adoc)。
+See the [full LaTeX example](exampleSite/content/guide/latex.adoc).
 
-## Sidebar 与边注
+## Sidebars and margin notes
 
-标准 sidebar 保持正文宽度：
+A standard sidebar stays within the article column.
 
 ```asciidoc
-.背景
+.Background
 ****
-这是不会打断主线的背景信息。
+This background information supplements the main text.
 ****
 ```
 
-增加 `sidenote` role 后，在至少 1400px 宽的视口进入右侧页边；较窄视口自动恢复为正文块：
+Add the `sidenote` role to move the sidebar into the right margin on viewports at least 87.5rem wide (typically 1400px). It stays in the article flow on narrower screens.
 
 ```asciidoc
-.实现细节
+.Implementation details
 [.sidenote]
 ****
-这条信息在手机上仍按正常阅读顺序出现。
+This note follows the normal reading order on phones.
 ****
 ```
 
-超宽屏页内目录会放在左侧并跟随滚动；sidenote 保持在正文右侧，贴近关联内容，避免目录和边注在同一侧互相抢空间。
+On extra-wide screens, the table of contents stays visible on the left as you scroll, and margin notes stay close to the related text on the right.
 
-## 嵌入交互式工具
+## Embedding interactive tools
 
-Compiler Explorer 的 `/e` 页面是嵌入界面。也可以传入保存后的链接或自建实例地址：
+Use Compiler Explorer's `/e` endpoint, a saved link, or the URL of your own instance.
 
 ```go-html-template
 {{< compiler-explorer
   src="https://godbolt.org/e"
-  title="比较 Clang 与 GCC"
+  title="Compare Clang and GCC"
   height="640"
 >}}
 ```
 
-C++ Insights 使用相同接口：
+C++ Insights uses the same parameters.
 
 ```go-html-template
 {{< cppinsights
   src="https://cppinsights.io/"
-  title="观察 range-for 展开"
+  title="Inspect a range-based for loop"
   height="620"
 >}}
 ```
 
-浏览器是否允许显示第三方页面由对方的 CSP / `X-Frame-Options` 决定，所以 shortcode 始终显示“新窗口打开”。iframe 默认允许脚本、同源状态、表单、弹窗、下载与剪贴板；如果内容不可信，请复制 shortcode 到站点 `layouts/_shortcodes` 并进一步收紧 `sandbox`。
+The embedded site's CSP and `X-Frame-Options` headers determine whether the browser can display it. The shortcode always includes a link to open the tool in a new window. The iframe allows scripts, same-origin access, forms, popups, downloads, and clipboard access by default. To embed untrusted content, copy the shortcode to your site's `layouts/_shortcodes` and tighten its `sandbox` settings.
 
-## 语法高亮和 Asciidoctor 扩展
+## Syntax highlighting and Asciidoctor extensions
 
-主题使用 Hugo 内置的 Chroma 语法高亮。普通 Markdown code fence 和 Hugo `highlight` shortcode 按 `[markup.highlight]` 配置输出；AsciiDoc 的 `[source,lang]` 块会在模板里后处理为 Hugo Chroma HTML，因此不需要额外安装 Rouge。
+The theme uses Hugo's built-in Chroma syntax highlighter. Markdown code fences and Hugo's `highlight` shortcode use the `[markup.highlight]` settings. The theme templates also process AsciiDoc `[source,lang]` blocks into Chroma HTML without requiring Rouge.
 
 ```toml
 [markup.highlight]
@@ -372,7 +364,7 @@ noClasses = false
 style = "onedark"
 ```
 
-主题 CSS 默认提供接近 VS Code One Dark+ 的暗色代码块；Chroma 支持的语言会显示 token 色彩，不支持的语言会回退为普通文本，但仍保留语言标签和 Asciidoctor callout。需要 `asciidoctor-diagram`、`asciidoctor-bibtex` 等 Ruby 扩展时，将 gem 安装到 Asciidoctor 所在环境，再配置：
+The theme CSS provides a dark code palette similar to VS Code's One Dark+. Chroma highlights supported languages. Unsupported languages fall back to plain text while keeping the language label and Asciidoctor callouts. To use Ruby extensions such as `asciidoctor-diagram` or `asciidoctor-bibtex`, install the gems in the same environment as Asciidoctor and list the extensions in your Hugo configuration.
 
 ```toml
 [markup.asciidocExt]
@@ -380,17 +372,17 @@ extensions = ["asciidoctor-diagram"]
 workingFolderCurrent = true
 ```
 
-扩展的可执行权限和文件访问范围仍由 Hugo `[security]` 与 Asciidoctor `safeMode` 控制。
+Hugo's `[security]` configuration and Asciidoctor's `safeMode` control executable permissions and file access.
 
-## 运行完整示例
+## Running the example site
 
-仓库内的 `exampleSite` 覆盖脚注、重复引用、bibliography、章节跳转、边注、admonition、表格、列表、callout、LaTeX 行内/块级/编号公式和两个 iframe：
+The example site demonstrates footnotes, repeated references, bibliographies, section links, margin notes, admonitions, tables, lists, callouts, inline and display math, numbered equations, and both iframe shortcodes.
 
 ```sh
 hugo server --source exampleSite
 ```
 
-做一次严格的静态构建：
+To run a static build with the example site's strict Asciidoctor settings, use the following command.
 
 ```sh
 hugo --source exampleSite \
@@ -399,28 +391,28 @@ hugo --source exampleSite \
   --logLevel info
 ```
 
-本次实现用 Hugo `v0.164.0+extended` 与 Asciidoctor `2.0.26` 验证。
+The theme was tested with Hugo `v0.164.0+extended` and Asciidoctor `2.0.26`.
 
-## 可定制项
+## Customization
 
-- `params.description`：站点说明与 meta description。
-- `params.eyebrow`：首页标题上方的小字。
-- `params.dateFormat`：日期格式，默认 `2006-01-02`。
-- `params.repositoryURL`：页脚源码链接；省略即隐藏。
-- `params.socialIcons`：社交链接数组，形如 `name = "github"` 与 `url = "https://..."`；内置图标包括 `github`、`twitter`、`reddit`、`stackoverflow` 和 `rss`，未知名称会回退为通用链接图标。
-- `params.enableRSS`：是否显示自动 RSS 订阅入口，默认开启；当 Hugo 当前页面没有 RSS 输出时回退到首页 RSS。
-- `params.fontCSS`：正文字体 CSS URL；省略时只使用本机 Inter / Noto Sans SC 与系统 sans-serif 回退。
-- `params.mapleFontCSS`：代码字体 CSS URL；省略时只使用本机 Maple Mono 与系统 monospace 回退。
-- `params.math`：强制全站加载 MathJax；未设置时按页面中的 AsciiDoc 数学语法自动判断。
-- 页面 `math = true` / `math = false`：强制启用或禁用当前页面的 MathJax。
-- `params.mathJaxURL`：MathJax `tex-chtml.js` 地址，默认使用 jsDelivr 上的 MathJax 4 主版本，也可改为自托管文件。
-- `params.customCSS`：站点 `static` 下额外 CSS 路径数组。
-- 页面 `navHidden = true`：从首页列表隐藏。
-- 页面 `showReadingTime = true`：显示 Hugo 计算的阅读时间；默认不显示。
-- 页面 `source`：在正文末尾显示“编辑本页”。
+- `params.description` sets the site description and its meta description.
+- `params.eyebrow` sets the small text above the homepage title.
+- `params.dateFormat` sets the date format. The default is `2006-01-02`.
+- `params.repositoryURL` adds a source link to the footer when set.
+- `params.socialIcons` takes a list of icon names and URLs, such as `name = "github"` and `url = "https://..."`. Built-in names include `github`, `twitter`, `reddit`, `stackoverflow`, and `rss`. Unknown names use a generic link icon.
+- `params.enableRSS` controls the automatic RSS link and defaults to enabled. If the current page has no RSS output, the link uses the homepage feed.
+- `params.fontCSS` points to the body font stylesheet. The default uses local Inter or Noto Sans SC with a system sans-serif fallback.
+- `params.mapleFontCSS` points to the code font stylesheet. The default uses local Maple Mono with a system monospace fallback.
+- `params.math` loads MathJax site-wide when set to `true`. Leave it unset to detect AsciiDoc math on each page.
+- `math = true` or `math = false` in page front matter enables or disables MathJax for that page.
+- `params.mathJaxURL` sets the URL of MathJax's `tex-chtml.js`. The default tracks MathJax 4 on jsDelivr. You can point it to a self-hosted copy.
+- `params.customCSS` takes a list of additional stylesheet paths under the site's `static` directory.
+- `navHidden = true` in page front matter hides the page from the homepage list.
+- `showReadingTime = true` in page front matter displays Hugo's estimated reading time. It is hidden by default.
+- `source` in page front matter adds an **Edit this page** (编辑本页) link at the end of the article.
 
-Hugo 的查找顺序允许站点用同路径文件覆盖主题模板、partial、shortcode 和 asset，因此不需要直接修改主题即可做品牌化。
+Hugo looks in the site before the theme for matching templates, partials, shortcodes, and assets. Add a file at the same path in your site to override it.
 
-## 许可证
+## License
 
-主题代码使用 MIT License。Inter、Noto Sans SC 与 Maple Mono 使用 SIL Open Font License 1.1；字体由配置的 CDN 或你的自托管位置单独提供。
+The theme code uses the MIT License. Inter, Noto Sans SC, and Maple Mono use the SIL Open Font License 1.1. Fonts are served separately from the configured CDN or your own hosting.
