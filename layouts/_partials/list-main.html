@@ -1,7 +1,6 @@
 <header class="article-header list-header">
   <!-- <p class="eyebrow">COLLECTION</p> -->
   <h1>{{ .Title }}</h1>
-  <p class="card-meta">共 {{ len .Pages }} 个页面</p>
   {{ with .Description }}<p class="article-description">{{ . }}</p>{{ end }}
 </header>
 {{ with .Content }}<div class="article-body list-intro">{{ . }}</div>{{ end }}

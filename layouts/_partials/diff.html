@@ -1,0 +1,56 @@
+{{- /* Keep the original patch text copyable. Gutter numbers are CSS content. */ -}}
+{{- $source := replace . "\r\n" "\n" -}}
+{{- $lines := split $source "\n" -}}
+{{- $old := 0 -}}
+{{- $new := 0 -}}
+{{- $oldRemaining := 0 -}}
+{{- $newRemaining := 0 -}}
+<pre class="diff-view" tabindex="0" aria-label="代码差异，左侧为原行号，右侧为新行号"><code class="language-diff" data-lang="diff">
+{{- range $index, $line := $lines -}}
+  {{- /* A terminal newline ends the last row instead of creating a blank row. */ -}}
+  {{- if or (ne $line "") (lt $index (sub (len $lines) 1)) -}}
+    {{- $kind := "meta" -}}
+    {{- $oldNumber := "" -}}
+    {{- $newNumber := "" -}}
+    {{- $hunk := findRESubmatch `^@@ -([0-9]+)(?:,([0-9]+))? \+([0-9]+)(?:,([0-9]+))? @@` $line -}}
+    {{- if $hunk -}}
+      {{- $range := index $hunk 0 -}}
+      {{- $old = int (index $range 1) -}}
+      {{- $new = int (index $range 3) -}}
+      {{- $oldRemaining = int (default "1" (index $range 2)) -}}
+      {{- $newRemaining = int (default "1" (index $range 4)) -}}
+      {{- $kind = "hunk" -}}
+    {{- else if or (gt $oldRemaining 0) (gt $newRemaining 0) -}}
+      {{- if strings.HasPrefix $line "-" -}}
+        {{- $kind = "del" -}}
+        {{- $oldNumber = $old -}}
+        {{- $old = add $old 1 -}}
+        {{- $oldRemaining = sub $oldRemaining 1 -}}
+      {{- else if strings.HasPrefix $line "+" -}}
+        {{- $kind = "add" -}}
+        {{- $newNumber = $new -}}
+        {{- $new = add $new 1 -}}
+        {{- $newRemaining = sub $newRemaining 1 -}}
+      {{- else if or (strings.HasPrefix $line " ") (eq $line "") -}}
+        {{- $kind = "context" -}}
+        {{- $oldNumber = $old -}}
+        {{- $newNumber = $new -}}
+        {{- $old = add $old 1 -}}
+        {{- $new = add $new 1 -}}
+        {{- $oldRemaining = sub $oldRemaining 1 -}}
+        {{- $newRemaining = sub $newRemaining 1 -}}
+      {{- end -}}
+    {{- else if or (strings.HasPrefix $line "--- ") (strings.HasPrefix $line "+++ ") -}}
+      {{- $kind = "file" -}}
+    {{- else if strings.HasPrefix $line "-" -}}
+      {{- $kind = "del" -}}
+    {{- else if strings.HasPrefix $line "+" -}}
+      {{- $kind = "add" -}}
+    {{- else if strings.HasPrefix $line " " -}}
+      {{- $kind = "context" -}}
+    {{- end -}}
+    <span class="diff-row diff-{{ $kind }}"><span class="diff-number" data-line="{{ $oldNumber }}" aria-hidden="true"></span><span class="diff-number" data-line="{{ $newNumber }}" aria-hidden="true"></span><span class="diff-text">{{ $line }}</span></span>
+    {{- if lt $index (sub (len $lines) 1) }}{{ "\n" }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+</code></pre>

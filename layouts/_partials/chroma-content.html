@@ -15,7 +15,12 @@
       {{- $number := index . 1 -}}
       {{- $code = replace $code (index . 0) (printf "ADOC_CALLOUT_%s" $number) -}}
     {{- end -}}
-    {{- $highlighted := transform.Highlight ($code | htmlUnescape) $highlightLang (dict "noClasses" false) -}}
+    {{- $highlighted := "" -}}
+    {{- if eq $lang "diff" -}}
+      {{- $highlighted = partial "diff.html" ($code | htmlUnescape) -}}
+    {{- else -}}
+      {{- $highlighted = transform.Highlight ($code | htmlUnescape) $highlightLang (dict "noClasses" false) -}}
+    {{- end -}}
     {{- $highlighted = replaceRE `<code class="language-[^"]+" data-lang="[^"]+">` (printf `<code class="language-%s" data-lang="%s">` $lang $lang) $highlighted -}}
     {{- range $callouts -}}
       {{- $number := index . 1 -}}
