@@ -196,7 +196,7 @@
 
   article.querySelectorAll('.listingblock > .content').forEach((container) => {
     const code = container.querySelector('pre code') || container.querySelector('pre');
-    if (!code || container.querySelector('.copy-code')) return;
+    if (!code || container.querySelector('.diff-view, code[data-lang="diff"], code.language-diff, .copy-code')) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';

@@ -20,7 +20,7 @@
   --syntax-string: #CE8F72;
   --syntax-number: #AFCD9B;
   --syntax-operator: #CECBCE;
-  --diff-bg: #ffffff;
+  --diff-bg: var(--bg);
   --diff-text: #24292f;
   --diff-muted: #57606a;
   --diff-add: #dafbe1;
@@ -55,7 +55,6 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --diff-bg: #0d1117;
   --diff-text: #e6edf3;
   --diff-muted: #8b949e;
   --diff-add: #12261e;
@@ -822,6 +821,7 @@ figure { margin: 0; }
 }
 .article-body .diff-number::before { content: attr(data-line); }
 .article-body .diff-text { padding: 0 1em; }
+.article-body .diff-context { background: var(--diff-bg); }
 .article-body .diff-add { background: var(--diff-add); }
 .article-body .diff-del { background: var(--diff-del); }
 .article-body .diff-add .diff-number { background: var(--diff-add-gutter); }
