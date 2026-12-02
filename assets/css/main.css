@@ -812,6 +812,7 @@ figure { margin: 0; }
   grid-template-columns: 3.5em 3.5em minmax(0, 1fr);
   min-height: 1.7em;
 }
+.article-body .diff-no-numbers .diff-row { grid-template-columns: minmax(0, 1fr); }
 .article-body .diff-number {
   padding: 0 0.75em;
   border-right: 1px solid var(--line);
