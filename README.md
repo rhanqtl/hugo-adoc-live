@@ -148,35 +148,32 @@ style = "onedark"
 allow = ["^asciidoctor$"]
 ```
 
-<<<<<<< HEAD
-## 站内搜索
+`failureLevel = "warn"` makes warnings such as broken references and deprecated syntax fail the build, which is useful in a documentation site's CI. For a gradual migration, you can start with Asciidoctor's default `fatal` level.
 
-搜索是一个功能页，不应作为文章加入列表或索引。在站点创建 `content/search.md`，使用下面的 front matter；它会生成 `/search/`，页面标题暂定为“搜索”。导航栏会自动提供可展开的快捷搜索入口；提交后转到此页面展示结果。页面本身不渲染文章目录、正文、相邻文章或评论，结果摘要最多显示五行，并会高亮匹配词。
+The example loads Inter and Noto Sans SC from Google Fonts and Maple Mono from ZeoSeven Fonts. To self-host these fonts, put the font files in your site's `static/fonts` and the `@font-face` stylesheets in `static/css`. Set `fontCSS` and `mapleFontCSS` to the paths of those stylesheets. The full font files are distributed separately from the theme.
+
+## Site search
+
+Create `content/search.md` with the following front matter to publish the search page at `/search/`. The navigation bar's search form sends queries to this page. Result excerpts display up to five lines and highlight matching terms.
 
 ```toml
 +++
-title = "搜索"
+title = "Search"
 layout = "search"
+
 [build]
 list = "never"
 +++
 ```
 
-Hugo 负责构建索引；在站点配置中为首页启用 `JSON` 输出：
+Enable JSON output for the homepage in your site's Hugo configuration.
 
 ```toml
 [outputs]
 home = ["HTML", "RSS", "JSON"]
 ```
 
-主题的 `layouts/index.json` 会从 `site.RegularPages` 生成 `/index.json`，并显式筛掉 `draft: true` 的内容。索引包含文章标题、摘要、正文纯文本、标签、分类、日期和相对链接；搜索完全在浏览器本地执行。
-
-`failureLevel = "warn"` 会让损坏的引用、弃用语法等 warning 直接使构建失败，适合文档站 CI。如果已有站点需要渐进迁移，可以先使用 Asciidoctor 默认的 `fatal`。
-=======
-`failureLevel = "warn"` makes warnings such as broken references and deprecated syntax fail the build, which is useful in a documentation site's CI. For a gradual migration, you can start with Asciidoctor's default `fatal` level.
->>>>>>> a65589d (added en and zh-hant README)
-
-The example loads Inter and Noto Sans SC from Google Fonts and Maple Mono from ZeoSeven Fonts. To self-host these fonts, put the font files in your site's `static/fonts` and the `@font-face` stylesheets in `static/css`. Set `fontCSS` and `mapleFontCSS` to the paths of those stylesheets. The full font files are distributed separately from the theme.
+Hugo builds `/index.json` from published regular pages. The index contains each article's title, summary, plain text, tags, categories, date, and relative link. Search runs entirely in the browser.
 
 ## Disqus comments
 
@@ -394,6 +391,24 @@ hugo --source exampleSite \
 The theme was tested with Hugo `v0.164.0+extended` and Asciidoctor `2.0.26`.
 
 ## Customization
+
+### Hide an About page from article lists
+
+Add Hugo's [build options](https://gohugo.io/content-management/build-options/) to the page's front matter. This works with any filename, including `about.adoc`, `about-me.adoc`, and `info.adoc`.
+
+```toml
++++
+title = "About me"
+
+[build]
+list = "never"
+render = "always"
++++
+```
+
+The page is published at its normal URL and can be linked from the main menu using `pageRef`. Hugo keeps it out of page collections, so it also stays out of the generated RSS feed and the theme's search index.
+
+### Settings
 
 - `params.description` sets the site description and its meta description.
 - `params.eyebrow` sets the small text above the homepage title.

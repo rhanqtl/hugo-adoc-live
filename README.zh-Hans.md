@@ -382,6 +382,24 @@ hugo --source exampleSite \
 
 ## 可定制项
 
+### 从文章列表中隐藏「关于我」
+
+在页面的 front matter 中添加 Hugo 的[构建选项](https://gohugo.io/content-management/build-options/)。`about.adoc`、`about-me.adoc`、`info.adoc` 等文件名都可以使用同一配置。
+
+```toml
++++
+title = "关于我"
+
+[build]
+list = "never"
+render = "always"
++++
+```
+
+页面仍按原 URL 发布，主菜单可用 `pageRef` 链接到它。Hugo 会将该页排除在页面集合之外，因此生成的 RSS 和主题的搜索索引也会跳过它。
+
+### 配置项
+
 - `params.description`：站点说明与 meta description。
 - `params.eyebrow`：首页标题上方的小字。
 - `params.dateFormat`：日期格式，默认 `2006-01-02`。
